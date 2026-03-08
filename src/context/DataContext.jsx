@@ -23,11 +23,11 @@ export function DataProvider({ children }) {
   // Load data from localStorage on mount (with auto-seed on first load)
   useEffect(() => {
     async function initializeData() {
+      // Try to auto-seed if localStorage is empty (must run before migration)
+      await autoSeed();
+
       // Run stage name migration (one-time, sets flag when complete)
       migrateStageNames();
-
-      // Try to auto-seed if localStorage is empty
-      await autoSeed();
 
       // Now load data from localStorage
       setAccounts(storage.getAccounts());
