@@ -265,6 +265,9 @@ export function seedDatabase(seedData, force = false) {
     localStorage.setItem(SEED_KEYS.COMPANIES, JSON.stringify(companies));
     console.log(`TopLine CRM: Stored ${companies.length} companies to '${SEED_KEYS.COMPANIES}'`);
 
+    // Reset migration flag so it re-runs on fresh data (handles returning visitors with stale flags)
+    localStorage.removeItem(STORAGE_KEYS.STAGES_MIGRATED);
+
     console.log('TopLine CRM: Seed complete! Refresh the page to see the data.');
     return true;
   } catch (error) {
